@@ -1,58 +1,269 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏢 Sistem Informasi Booking Ruang Meeting
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge&logo=php&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Filament-5.x-FDAE4B?style=for-the-badge&logoColor=white"/>
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Spatie_Permission-8.x-9E489D?style=for-the-badge"/>
 </p>
 
-## About Laravel
+Sistem Informasi berbasis web untuk melakukan **reservasi atau booking ruang meeting secara online**. Dibangun sebagai Final Project mata kuliah dengan stack modern Laravel 13 + Filament 5.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 👑 Admin
+- Login ke dashboard Filament
+- CRUD Ruang Meeting (beserta upload gambar)
+- CRUD Fasilitas Ruangan
+- CRUD Pegawai & Departemen
+- Manajemen User & Role (RBAC)
+- Menyetujui / Menolak booking
+- Melihat seluruh riwayat booking
+- Dashboard statistik & grafik booking
+- Audit log perubahan status booking
 
-## Learning Laravel
+### 👤 User
+- Registrasi & login akun
+- Melihat daftar dan detail ruangan
+- Melihat fasilitas tiap ruangan
+- Melakukan booking ruangan
+- Validasi bentrok jadwal otomatis
+- Melihat & membatalkan booking (status pending)
+- Riwayat booking pribadi
+- Edit profil
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Tech Stack
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Komponen | Teknologi |
+|---|---|
+| Backend Framework | Laravel 13.x |
+| PHP | 8.4 |
+| Admin Panel | Filament 5.x |
+| Database | MySQL |
+| RBAC | Spatie Laravel Permission v8 |
+| Frontend User | Blade + Tailwind CSS (CDN) |
+| Storage | Laravel Storage (public disk) |
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🗄️ Struktur Database
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+departemen          → Data departemen/divisi perusahaan
+pegawai             → Data pegawai (linked ke users)
+ruang_meeting       → Data ruang meeting
+fasilitas           → Master fasilitas ruangan
+ruang_fasilitas     → Pivot many-to-many ruang ↔ fasilitas
+booking             → Transaksi booking ruangan
+audit_log           → Log perubahan status booking
+users               → Akun autentikasi
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Relasi:**
+- `departemen` → `pegawai` : One-to-Many
+- `pegawai` → `booking` : One-to-Many
+- `ruang_meeting` → `booking` : One-to-Many
+- `ruang_meeting` ↔ `fasilitas` : **Many-to-Many** (via `ruang_fasilitas`)
+- `booking` → `audit_log` : One-to-Many
+- `users` ↔ `pegawai` : One-to-One
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## ⚙️ Instalasi & Setup
 
-## Code of Conduct
+### 1. Clone Repository
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+git clone https://github.com/mutazs21/project_booking_ruang_meeting.git
+cd project_booking_ruang_meeting
+```
 
-## Security Vulnerabilities
+### 2. Install Dependencies
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+```
 
-## License
+### 3. Konfigurasi Environment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Edit file `.env`, sesuaikan konfigurasi database:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_booking_ruang
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 4. Import Database
+
+```bash
+# Import file SQL yang tersedia
+mysql -u root -p db_booking_ruang < db_booking_ruang.sql
+```
+
+### 5. Jalankan Migration & Seeder
+
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+### 6. Link Storage (untuk upload gambar)
+
+```bash
+php artisan storage:link
+```
+
+### 7. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Akses aplikasi di: **http://localhost:8000**
+
+---
+
+## 🔑 Akun Default
+
+| Role | Email | Password | Akses |
+|---|---|---|---|
+| Admin | admin@gmail.com | password | `/admin` (Filament Dashboard) |
+| User | user@gmail.com | password | `/` (Frontend) |
+
+---
+
+## 📁 Struktur Direktori Penting
+
+```
+app/
+├── Filament/
+│   ├── Resources/          # Filament CRUD Resources
+│   │   ├── BookingResource.php
+│   │   ├── DepartemenResource.php
+│   │   ├── FasilitasResource.php
+│   │   ├── PegawaiResource.php
+│   │   ├── RuangMeetingResource.php
+│   │   └── UserResource.php
+│   └── Widgets/            # Dashboard Widgets
+│       ├── StatsOverview.php
+│       └── BookingChart.php
+├── Http/Controllers/
+│   ├── Auth/               # Login & Register
+│   ├── BookingController.php
+│   ├── HomeController.php
+│   ├── RuangController.php
+│   └── ProfilController.php
+├── Models/                 # Eloquent Models
+│   ├── Booking.php
+│   ├── Departemen.php
+│   ├── Fasilitas.php
+│   ├── Pegawai.php
+│   ├── RuangMeeting.php
+│   ├── AuditLog.php
+│   └── User.php
+database/
+├── migrations/             # Skema database
+└── seeders/                # Data awal
+resources/views/
+├── layouts/app.blade.php   # Layout utama frontend
+├── home.blade.php
+├── auth/                   # Login & Register
+├── ruangan/                # Daftar & detail ruangan
+├── booking/                # Form & riwayat booking
+└── profil/                 # Halaman profil user
+routes/
+└── web.php                 # Semua route aplikasi
+```
+
+---
+
+## 🔒 RBAC (Role Based Access Control)
+
+Menggunakan **Spatie Laravel Permission v8**.
+
+| Hak Akses | Admin | User |
+|---|:---:|:---:|
+| Akses Filament Dashboard | ✅ | ❌ |
+| CRUD Ruang Meeting | ✅ | ❌ |
+| CRUD Fasilitas | ✅ | ❌ |
+| CRUD Pegawai & Departemen | ✅ | ❌ |
+| Manajemen User | ✅ | ❌ |
+| Lihat semua booking | ✅ | ❌ |
+| Setujui / Tolak booking | ✅ | ❌ |
+| Lihat daftar ruangan | ✅ | ✅ |
+| Buat booking | ✅ | ✅ |
+| Lihat booking sendiri | ✅ | ✅ |
+| Batalkan booking sendiri | ✅ | ✅ |
+
+---
+
+## ✅ Validasi Booking
+
+Sistem secara otomatis memastikan:
+
+- ❌ Tidak boleh booking tanggal yang sudah lewat
+- ❌ Jam selesai harus lebih besar dari jam mulai
+- ❌ Tidak boleh booking ruangan yang sudah terisi pada slot waktu yang sama
+- ❌ Jumlah peserta tidak boleh melebihi kapasitas ruangan
+- ❌ Tidak bisa booking ruangan berstatus nonaktif / maintenance
+
+---
+
+## 📊 Dashboard Admin
+
+Widget yang tersedia di halaman dashboard Filament:
+
+- 📦 Total Ruangan
+- 📅 Total Booking
+- ⏳ Booking Pending
+- ✅ Booking Disetujui
+- ❌ Booking Ditolak
+- 👥 Total User
+- 📈 Grafik Booking per Bulan (Bar Chart)
+
+---
+
+## 🌐 Halaman Frontend User
+
+| Halaman | URL | Keterangan |
+|---|---|---|
+| Beranda | `/` | Landing page & ruangan unggulan |
+| Login | `/login` | Form login |
+| Register | `/register` | Form registrasi akun baru |
+| Daftar Ruangan | `/ruangan` | List semua ruangan + filter |
+| Detail Ruangan | `/ruangan/{id}` | Info lengkap & form booking |
+| Form Booking | `/booking/create/{id}` | Formulir pengajuan booking |
+| Riwayat Booking | `/booking` | Daftar booking milik user |
+| Profil | `/profil` | Edit profil & password |
+
+---
+
+## 👨‍💻 Pengembang
+
+| Nama | GitHub |
+|---|---|
+| mutazs21 | [@mutazs21](https://github.com/mutazs21) |
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dibuat untuk keperluan **Final Project** mata kuliah Sistem Informasi Berbasis Web.
+
+---
+
+<p align="center">Dibuat dengan ❤️ menggunakan Laravel 13 + Filament 5</p>
